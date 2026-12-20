@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>聯大智能班車查詢系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <header class="bg-teal-800 text-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+      <a href="/" class="text-lg font-bold tracking-wide">聯大智能班車</a>
+      <span class="rounded-full bg-teal-700 px-3 py-1 text-xs">學生查詢</span>
+    </div>
+  </header>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <section class="mb-8">
+      <p class="mb-2 text-sm font-semibold text-teal-700">八甲校區出發</p>
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">今天要去哪裡？</h1>
+      <p class="mt-3 max-w-2xl text-slate-600">先選目的地和日期情境，查看適合的路線、行車方向與容易搭錯的提醒。</p>
+    </section>
+
+    <section class="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(260px,.8fr)]">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <form id="search-form" class="space-y-5">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block text-sm font-semibold">出發地
+              <select id="from" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base">
+                <option>八甲校區</option><option>苗栗火車站</option>
+              </select>
+            </label>
+            <label class="block text-sm font-semibold">目的地
+              <select id="to" required class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base">
+                <option value="">請選擇目的地</option>
+                <option>二坪山校區</option><option>南苗</option><option>苗栗火車站</option><option>高鐵苗栗站</option><option>八甲校區</option>
+              </select>
+            </label>
+          </div>
+          <label class="block text-sm font-semibold">搭乘日期情境
+            <select id="day-type" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base">
+              <option value="class_day">上課日</option><option value="holiday">假日／國定假日</option><option value="makeup_workday">補班日</option><option value="return_day">收休日（依公告）</option>
+            </select>
+          </label>
+          <button class="w-full rounded-xl bg-teal-700 px-5 py-3.5 font-bold text-white hover:bg-teal-800 focus:outline-none focus:ring-4 focus:ring-teal-200 sm:w-auto" type="submit">查詢可用路線</button>
+        </form>
+      </div>
+      <aside class="rounded-2xl bg-amber-50 p-5 ring-1 ring-amber-200 sm:p-6">
+        <h2 class="font-bold text-amber-950">搭車前快速確認</h2>
+        <ul class="mt-3 space-y-3 text-sm leading-6 text-amber-950">
+          <li>• 八甲回二坪山：5815 請認明「往彎瓦」。</li>
+          <li>• 八甲去高鐵：5815 往高鐵方向不經二坪山。</li>
+          <li>• 去火車站：查延長專車；普通專車只到二坪山。</li>
+          <li>• 二坪山相關方向請確認大門對面站牌。</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="results-section" class="mt-8" aria-live="polite">
+      <div class="mb-4 flex items-end justify-between gap-3">
+        <div><p class="text-sm font-semibold text-teal-700">路線建議</p><h2 class="text-2xl font-bold">查詢結果</h2></div>
+      </div>
+      <div id="results" class="grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-slate-600">選擇目的地後，這裡會顯示適用路線和乘車提醒。</div>
+      </div>
+      <p class="mt-4 rounded-xl bg-slate-100 p-4 text-sm leading-6 text-slate-600">資料說明：目前提供訪談整理的路線方向指引，尚未載入完整且核實的官方時刻表，也不提供即時車輛位置。請以聯大及苗栗客運最新公告為準。</p>
+    </section>
+  </main>
+  <footer class="mt-12 border-t border-slate-200 bg-white"><div class="mx-auto max-w-6xl px-4 py-5 text-sm text-slate-500 sm:px-6">聯大智能班車查詢系統 · 資料需依官方公告更新</div></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
